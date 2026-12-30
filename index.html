@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="전북대학교 부설 연구데이터융복합연구소 — 연구데이터 관리·메타데이터 표준·리포지토리 국제인증·과학계량 및 메타사이언스 연구">
 <meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="ko" href="https://suntae-kim2020.github.io/irdc/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://suntae-kim2020.github.io/irdc/?lang=en">
 <title>전북대학교 연구데이터융복합연구소</title>
 <style>
   html,body,div,span,h1,h2,h3,h4,p,a,ul,li,section,header,footer,nav,button,canvas,svg,em,strong,small,i,b{margin:0;padding:0;border:0;font:inherit;vertical-align:baseline}
@@ -94,6 +96,14 @@
     cursor:pointer;color:var(--ink);display:grid;place-items:center;flex:0 0 auto}
   .theme-btn:hover{border-color:var(--teal)}
   .nav-toggle{display:none}
+  .nav-tools{display:flex;gap:10px;align-items:center;flex:0 0 auto}
+  .lang{display:flex;height:38px;padding:3px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card)}
+  .lang button{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink-soft);background:0;border:0;
+    padding:0 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+  .lang button:hover{color:var(--teal)}
+  .lang button[aria-pressed="true"]{background:var(--teal-tint);color:var(--teal)}
+  html:lang(en) .hero h1{max-width:18ch;font-size:clamp(32px,5.6vw,60px)}
+  html:lang(en) .menu button{white-space:nowrap}
 
   /* ---------- PAGES ---------- */
   .page{display:none;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
@@ -303,6 +313,12 @@
     .row .per{text-align:left}.row .org{padding-left:16px}
     .keyfacts li,.infolist li{grid-template-columns:1fr;gap:4px}
   }
+  @media (max-width:1040px){.brand .btxt span{display:none}.menu button{padding-left:11px;padding-right:11px}}
+  @media (max-width:520px){
+    .nav-in{padding:0 16px;gap:10px}
+    .brand{gap:9px;min-width:0}.brand .mark{width:28px;height:28px}.brand b{font-size:13px}
+    .nav-tools{gap:6px}.lang button{padding:0 7px;font-size:12px}
+  }
   @media (max-width:520px){.area{grid-template-columns:1fr}.stat .n{font-size:38px}}
 </style>
 </head>
@@ -320,18 +336,22 @@
         <path d="M12 14 L28 12 M12 14 L14 28 M28 12 L27 27 M14 28 L27 27 M12 14 L27 27" stroke="var(--teal)" stroke-width="1.2" opacity=".55"/>
       </svg>
       <span class="btxt">
-        <b>연구데이터융복합연구소</b>
-        <span>JBNU · Institute of Research Data Convergence</span>
+        <b data-i18n="nav-1">연구데이터융복합연구소</b>
+        <span data-i18n="nav-sub">JBNU · Institute of Research Data Convergence</span>
       </span>
     </button>
     <nav class="menu" id="menu">
-      <button data-go="home" class="on">홈</button>
-      <button data-go="greeting">인사말</button>
-      <button data-go="work">사업실적</button>
-      <button data-go="research">주요연구분야</button>
-      <button data-go="visit">오시는 길</button>
+      <button data-i18n="nav-2" data-go="home" class="on">홈</button>
+      <button data-i18n="nav-3" data-go="greeting">인사말</button>
+      <button data-i18n="nav-4" data-go="work">사업실적</button>
+      <button data-i18n="nav-5" data-go="research">주요연구분야</button>
+      <button data-i18n="nav-6" data-go="visit">오시는 길</button>
     </nav>
-    <div style="display:flex;gap:10px">
+    <div class="nav-tools">
+      <div class="lang" id="lang" role="group" aria-label="언어 선택 / Language">
+        <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
       <button class="theme-btn" id="themeBtn" aria-label="테마 전환" title="라이트/다크 전환">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
@@ -348,26 +368,26 @@
     <div class="hero">
       <canvas id="net" aria-hidden="true"></canvas>
       <div class="hero-in wrap">
-        <div class="eyebrow">전북대학교 부설 · 연구데이터융복합연구소</div>
-        <h1>흩어진 <em>연구데이터</em>가<br>지식의 표준이 되는 곳</h1>
-        <p class="kr-sub">우리는 개별 연구실에 잠들어 있던 데이터를 수집·기술(記述)·공유·재사용의 흐름으로 잇고, 그 위에서 과학의 성과를 계량하고 과학 그 자체를 연구합니다. 메타데이터와 국제표준, 리포지토리 인증, 그리고 과학계량과 메타사이언스(Meta&nbsp;Science)가 한자리에서 만나는 융복합 연구의 거점입니다.</p>
+        <div data-i18n="home-1" class="eyebrow">전북대학교 부설 · 연구데이터융복합연구소</div>
+        <h1 data-i18n="home-2">흩어진 <em>연구데이터</em>가<br>지식의 표준이 되는 곳</h1>
+        <p data-i18n="home-3" class="kr-sub">우리는 개별 연구실에 잠들어 있던 데이터를 수집·기술(記述)·공유·재사용의 흐름으로 잇고, 그 위에서 과학의 성과를 계량하고 과학 그 자체를 연구합니다. 메타데이터와 국제표준, 리포지토리 인증, 그리고 과학계량과 메타사이언스(Meta&nbsp;Science)가 한자리에서 만나는 융복합 연구의 거점입니다.</p>
         <div class="hero-tags">
-          <span class="htag">연구데이터 관리(RDM·DMP)</span>
-          <span class="htag">메타데이터 · 국제표준</span>
-          <span class="htag">리포지토리 인증(CoreTrustSeal)</span>
-          <span class="htag">과학계량 · Meta Science</span>
+          <span data-i18n="home-4" class="htag">연구데이터 관리(RDM·DMP)</span>
+          <span data-i18n="home-5" class="htag">메타데이터 · 국제표준</span>
+          <span data-i18n="home-6" class="htag">리포지토리 인증(CoreTrustSeal)</span>
+          <span data-i18n="home-7" class="htag">과학계량 · Meta Science</span>
         </div>
-        <div class="scroll-hint">↓ &nbsp;아래로 스크롤하여 연구소를 살펴보세요</div>
+        <div data-i18n="home-8" class="scroll-hint">↓ &nbsp;아래로 스크롤하여 연구소를 살펴보세요</div>
       </div>
     </div>
 
     <div class="band">
       <div class="wrap">
         <div class="stats">
-          <div class="stat"><div class="n">2019<small>~</small></div><div class="l">연구소 활동 시작 연도</div></div>
-          <div class="stat"><div class="n">32<small>건</small></div><div class="l">누적 수탁 연구과제</div></div>
-          <div class="stat"><div class="n">17<small>+</small></div><div class="l">협력 기관·부처·기업</div></div>
-          <div class="stat"><div class="n">5<small>년</small></div><div class="l">KISTEP 논문성과 분석 연속 수행</div></div>
+          <div class="stat"><div class="n">2019<small>~</small></div><div data-i18n="home-9" class="l">연구소 활동 시작 연도</div></div>
+          <div class="stat"><div class="n">32<small data-i18n="home-10">건</small></div><div data-i18n="home-11" class="l">누적 수탁 연구과제</div></div>
+          <div class="stat"><div class="n">17<small>+</small></div><div data-i18n="home-12" class="l">협력 기관·부처·기업</div></div>
+          <div class="stat"><div class="n">5<small data-i18n="home-13">년</small></div><div data-i18n="home-14" class="l">KISTEP 논문성과 분석 연속 수행</div></div>
         </div>
       </div>
     </div>
@@ -375,30 +395,30 @@
     <div class="block">
       <div class="wrap intro-grid">
         <div>
-          <div class="eyebrow">연구소 소개</div>
-          <h2 class="section-h">데이터를 잇고,<br>과학을 다시 읽습니다</h2>
+          <div data-i18n="home-15" class="eyebrow">연구소 소개</div>
+          <h2 data-i18n="home-16" class="section-h">데이터를 잇고,<br>과학을 다시 읽습니다</h2>
           <div class="side-note" style="margin-top:34px">
-            <div class="q">"좋은 데이터는 사라지지 않고, 다음 발견의 출발점이 된다."</div>
-            <div class="a">— 연구데이터융복합연구소가 지키는 원칙</div>
+            <div data-i18n="home-17" class="q">"좋은 데이터는 사라지지 않고, 다음 발견의 출발점이 된다."</div>
+            <div data-i18n="home-18" class="a">— 연구데이터융복합연구소가 지키는 원칙</div>
           </div>
         </div>
         <div class="body">
-          <p>전북대학교 부설 <strong>연구데이터융복합연구소</strong>는 연구 현장에서 생산되는 방대한 데이터가 한 번 쓰이고 버려지지 않도록, 데이터의 <strong>수집–기술–관리–공유–재사용</strong> 전 주기를 설계하는 전문 연구조직입니다. 우리는 데이터를 단순한 부산물이 아니라, 검증 가능하고 다시 쓰일 수 있는 학술 자산으로 다룹니다.</p>
-          <p>연구소는 농업·산림·생태·해양·소재·지질 등 다양한 도메인의 국가기관과 함께 <strong>메타데이터 스키마와 데이터관리계획(DMP)</strong>을 설계해 왔으며, TTA·ISNI 같은 국내외 표준화와 <strong>CoreTrustSeal 리포지토리 국제인증</strong> 획득을 지원해 왔습니다. 각기 다른 언어로 기록되던 데이터를 서로 통하게 만드는 일이 우리의 오랜 과제였습니다.</p>
-          <p>동시에 우리는 한국과학기술기획평가원(KISTEP)과 함께 <strong>과학기술 논문성과를 계량적으로 분석</strong>하고, 여기서 한 걸음 더 나아가 '과학을 연구하는 과학', 즉 <strong>메타사이언스(Meta&nbsp;Science)</strong>의 방법으로 연구 생태계 자체의 구조와 동향을 읽어냅니다. 데이터 인프라와 과학정책 분석이 한 지붕 아래 결합된 것이 이 연구소의 가장 큰 특징입니다.</p>
+          <p data-i18n="home-19">전북대학교 부설 <strong>연구데이터융복합연구소</strong>는 연구 현장에서 생산되는 방대한 데이터가 한 번 쓰이고 버려지지 않도록, 데이터의 <strong>수집–기술–관리–공유–재사용</strong> 전 주기를 설계하는 전문 연구조직입니다. 우리는 데이터를 단순한 부산물이 아니라, 검증 가능하고 다시 쓰일 수 있는 학술 자산으로 다룹니다.</p>
+          <p data-i18n="home-20">연구소는 농업·산림·생태·해양·소재·지질 등 다양한 도메인의 국가기관과 함께 <strong>메타데이터 스키마와 데이터관리계획(DMP)</strong>을 설계해 왔으며, TTA·ISNI 같은 국내외 표준화와 <strong>CoreTrustSeal 리포지토리 국제인증</strong> 획득을 지원해 왔습니다. 각기 다른 언어로 기록되던 데이터를 서로 통하게 만드는 일이 우리의 오랜 과제였습니다.</p>
+          <p data-i18n="home-21">동시에 우리는 한국과학기술기획평가원(KISTEP)과 함께 <strong>과학기술 논문성과를 계량적으로 분석</strong>하고, 여기서 한 걸음 더 나아가 '과학을 연구하는 과학', 즉 <strong>메타사이언스(Meta&nbsp;Science)</strong>의 방법으로 연구 생태계 자체의 구조와 동향을 읽어냅니다. 데이터 인프라와 과학정책 분석이 한 지붕 아래 결합된 것이 이 연구소의 가장 큰 특징입니다.</p>
         </div>
       </div>
     </div>
 
     <div class="block" style="padding-top:0">
       <div class="wrap">
-        <div class="eyebrow">대표 사업 영역</div>
-        <h2 class="section-h">네 개의 축으로 연구를 지탱합니다</h2>
+        <div data-i18n="home-22" class="eyebrow">대표 사업 영역</div>
+        <h2 data-i18n="home-23" class="section-h">네 개의 축으로 연구를 지탱합니다</h2>
         <div class="cards">
-          <article class="sig"><span class="glyph">01</span><div class="idx">SCIENTOMETRICS</div><h3>과학기술 논문성과 분석</h3><p>KISTEP과 함께 국가 R&amp;D의 논문 산출과 영향력을 매년 정량 분석합니다. 인용·협력·분야 구조를 데이터로 읽어 과학정책의 근거를 만듭니다.</p></article>
-          <article class="sig"><span class="glyph">02</span><div class="idx">CERTIFICATION</div><h3>리포지토리 국제인증 지원</h3><p>연구데이터 저장소가 신뢰받을 수 있도록 CoreTrustSeal(CTS) 인증 요건을 분석하고 획득 전략을 수립합니다. 국내 기관의 해외 인증을 실제로 이끌었습니다.</p></article>
-          <article class="sig"><span class="glyph">03</span><div class="idx">METADATA · STANDARD</div><h3>메타데이터 · 표준화</h3><p>목재·생태·해양·농업 등 도메인별 메타데이터 스키마와 maDMP를 설계하고 TTA 표준 제정, ISNI 기반 식별체계 구축을 지원합니다.</p></article>
-          <article class="sig"><span class="glyph">04</span><div class="idx">META SCIENCE</div><h3>메타사이언스 연구</h3><p>과학의 생산 방식 자체를 분석 대상으로 삼아 한·일 공동연구 분석, 중국 휴머노이드 로봇 R&amp;D 동향 등 연구 생태계의 지형을 데이터로 그려냅니다.</p></article>
+          <article class="sig"><span class="glyph">01</span><div class="idx">SCIENTOMETRICS</div><h3 data-i18n="home-24">과학기술 논문성과 분석</h3><p data-i18n="home-25">KISTEP과 함께 국가 R&amp;D의 논문 산출과 영향력을 매년 정량 분석합니다. 인용·협력·분야 구조를 데이터로 읽어 과학정책의 근거를 만듭니다.</p></article>
+          <article class="sig"><span class="glyph">02</span><div class="idx">CERTIFICATION</div><h3 data-i18n="home-26">리포지토리 국제인증 지원</h3><p data-i18n="home-27">연구데이터 저장소가 신뢰받을 수 있도록 CoreTrustSeal(CTS) 인증 요건을 분석하고 획득 전략을 수립합니다. 국내 기관의 해외 인증을 실제로 이끌었습니다.</p></article>
+          <article class="sig"><span class="glyph">03</span><div class="idx">METADATA · STANDARD</div><h3 data-i18n="home-28">메타데이터 · 표준화</h3><p data-i18n="home-29">목재·생태·해양·농업 등 도메인별 메타데이터 스키마와 maDMP를 설계하고 TTA 표준 제정, ISNI 기반 식별체계 구축을 지원합니다.</p></article>
+          <article class="sig"><span class="glyph">04</span><div class="idx">META SCIENCE</div><h3 data-i18n="home-30">메타사이언스 연구</h3><p data-i18n="home-31">과학의 생산 방식 자체를 분석 대상으로 삼아 한·일 공동연구 분석, 중국 휴머노이드 로봇 R&amp;D 동향 등 연구 생태계의 지형을 데이터로 그려냅니다.</p></article>
         </div>
       </div>
     </div>
@@ -408,29 +428,29 @@
   <section class="page" id="greeting">
     <div class="block">
       <div class="wrap">
-        <div class="eyebrow">인사말 · Director's Message</div>
-        <h2 class="section-h">데이터가 지식이 되고,<br>지식이 모두의 것이 되도록</h2>
+        <div data-i18n="greeting-1" class="eyebrow">인사말 · Director's Message</div>
+        <h2 data-i18n="greeting-2" class="section-h">데이터가 지식이 되고,<br>지식이 모두의 것이 되도록</h2>
         <div class="greet-grid">
           <div class="portrait">
             <figure>
               <img src="director.jpg" alt="연구소장 김선태" width="560" height="700">
               <figcaption>
-                <div class="nm">김선태</div>
-                <div class="ro">Director · 연구소장</div>
-                <div class="aff">전북대학교 부설<br>연구데이터융복합연구소</div>
+                <div data-i18n="greeting-3" class="nm">김선태</div>
+                <div data-i18n="greeting-4" class="ro">Director · 연구소장</div>
+                <div data-i18n="greeting-5" class="aff">전북대학교 부설<br>연구데이터융복합연구소</div>
               </figcaption>
             </figure>
           </div>
           <div class="msg">
-            <p class="big">연구의 진정한 가치는 그 결과가 공유되고, 다시 쓰이며, 더 큰 발견으로 이어질 때 비로소 완성됩니다.</p>
-            <p>전북대학교 부설 <strong>연구데이터융복합연구소</strong> 홈페이지를 찾아 주신 여러분을 진심으로 환영합니다. 우리는 지금 데이터가 곧 지식이자 자산이 되는 시대, 그리고 그 데이터를 학습하여 인공지능이 스스로 통찰을 만들어 내는 <strong>AI 시대</strong>를 살아가고 있습니다. 오늘날 모든 과학적 발견의 출발점이자 인공지능의 연료가 되는 것은, 다름 아닌 잘 정리된 <strong>연구데이터</strong>입니다.</p>
-            <p>그러나 아무리 귀중한 데이터라도 체계적으로 <strong>수집·저장·관리·보존</strong>되지 않으면 이내 흩어지고 사라집니다. 연구데이터가 한 번의 실험으로 소멸하지 않고 다음 세대의 연구로 이어지려면, 데이터를 안전하게 담아 두고 필요할 때 다시 꺼내어 <strong>재사용</strong>할 수 있게 하는 <strong>데이터 리포지터리(Data Repository)</strong>가 반드시 필요합니다. 리포지터리는 단순한 저장 공간이 아니라, 데이터의 신뢰성과 재현성, 그리고 장기적 활용 가능성을 지켜 내는 학술 인프라의 심장입니다.</p>
-            <p>나아가 이러한 리포지터리가 세계적으로 신뢰받기 위해서는 <strong>CoreTrustSeal</strong>과 같은 국제인증이 뒷받침되어야 합니다. 국제인증은 데이터가 <strong>찾을 수 있고(Findable)·접근 가능하며(Accessible)·상호운용되고(Interoperable)·재사용 가능한(Reusable)</strong> 이른바 <strong>FAIR 원칙</strong>에 따라 관리되고 있음을 국제사회에 보증하는 약속입니다. 인증받은 리포지터리를 통해 우리의 연구데이터는 국경을 넘어 신뢰받고, FAIR 데이터의 확산에 실질적으로 기여하게 됩니다.</p>
-            <p>이 모든 노력은 결국 <strong>오픈사이언스(Open Science)</strong>라는 큰 흐름으로 모입니다. 지식의 문턱을 낮추는 <strong>오픈액세스(Open Access)</strong>, 데이터를 모두의 자산으로 개방하는 <strong>오픈데이터(Open Data)</strong> 운동은 연구의 투명성과 협력을 높이고, 인류가 함께 직면한 난제를 풀어 가는 든든한 토대가 됩니다. 우리 연구소는 데이터 관리와 표준화, 리포지터리 국제인증, 그리고 과학계량과 메타사이언스 연구를 통해 바로 이 <strong>개방과 공유의 생태계</strong>를 만드는 일에 매진하고 있습니다.</p>
-            <p>연구데이터융복합연구소는 데이터가 지식이 되고, 그 지식이 다시 모두의 것이 되는 <strong>선순환</strong>을 실현하기 위해 끊임없이 연구하고 협력하겠습니다. 여러분의 따뜻한 관심과 성원을 부탁드립니다. 감사합니다.</p>
+            <p data-i18n="greeting-6" class="big">연구의 진정한 가치는 그 결과가 공유되고, 다시 쓰이며, 더 큰 발견으로 이어질 때 비로소 완성됩니다.</p>
+            <p data-i18n="greeting-7">전북대학교 부설 <strong>연구데이터융복합연구소</strong> 홈페이지를 찾아 주신 여러분을 진심으로 환영합니다. 우리는 지금 데이터가 곧 지식이자 자산이 되는 시대, 그리고 그 데이터를 학습하여 인공지능이 스스로 통찰을 만들어 내는 <strong>AI 시대</strong>를 살아가고 있습니다. 오늘날 모든 과학적 발견의 출발점이자 인공지능의 연료가 되는 것은, 다름 아닌 잘 정리된 <strong>연구데이터</strong>입니다.</p>
+            <p data-i18n="greeting-8">그러나 아무리 귀중한 데이터라도 체계적으로 <strong>수집·저장·관리·보존</strong>되지 않으면 이내 흩어지고 사라집니다. 연구데이터가 한 번의 실험으로 소멸하지 않고 다음 세대의 연구로 이어지려면, 데이터를 안전하게 담아 두고 필요할 때 다시 꺼내어 <strong>재사용</strong>할 수 있게 하는 <strong>데이터 리포지터리(Data Repository)</strong>가 반드시 필요합니다. 리포지터리는 단순한 저장 공간이 아니라, 데이터의 신뢰성과 재현성, 그리고 장기적 활용 가능성을 지켜 내는 학술 인프라의 심장입니다.</p>
+            <p data-i18n="greeting-9">나아가 이러한 리포지터리가 세계적으로 신뢰받기 위해서는 <strong>CoreTrustSeal</strong>과 같은 국제인증이 뒷받침되어야 합니다. 국제인증은 데이터가 <strong>찾을 수 있고(Findable)·접근 가능하며(Accessible)·상호운용되고(Interoperable)·재사용 가능한(Reusable)</strong> 이른바 <strong>FAIR 원칙</strong>에 따라 관리되고 있음을 국제사회에 보증하는 약속입니다. 인증받은 리포지터리를 통해 우리의 연구데이터는 국경을 넘어 신뢰받고, FAIR 데이터의 확산에 실질적으로 기여하게 됩니다.</p>
+            <p data-i18n="greeting-10">이 모든 노력은 결국 <strong>오픈사이언스(Open Science)</strong>라는 큰 흐름으로 모입니다. 지식의 문턱을 낮추는 <strong>오픈액세스(Open Access)</strong>, 데이터를 모두의 자산으로 개방하는 <strong>오픈데이터(Open Data)</strong> 운동은 연구의 투명성과 협력을 높이고, 인류가 함께 직면한 난제를 풀어 가는 든든한 토대가 됩니다. 우리 연구소는 데이터 관리와 표준화, 리포지터리 국제인증, 그리고 과학계량과 메타사이언스 연구를 통해 바로 이 <strong>개방과 공유의 생태계</strong>를 만드는 일에 매진하고 있습니다.</p>
+            <p data-i18n="greeting-11">연구데이터융복합연구소는 데이터가 지식이 되고, 그 지식이 다시 모두의 것이 되는 <strong>선순환</strong>을 실현하기 위해 끊임없이 연구하고 협력하겠습니다. 여러분의 따뜻한 관심과 성원을 부탁드립니다. 감사합니다.</p>
             <div class="sign">
-              <div class="s1">전북대학교 부설 연구데이터융복합연구소</div>
-              <div class="s2"><span>소장</span>김선태</div>
+              <div data-i18n="greeting-12" class="s1">전북대학교 부설 연구데이터융복합연구소</div>
+              <div data-i18n="greeting-13" class="s2"><span>소장</span>김선태</div>
             </div>
           </div>
         </div>
@@ -442,9 +462,9 @@
   <section class="page" id="work">
     <div class="block" style="padding-bottom:0">
       <div class="wrap">
-        <div class="eyebrow">사업실적 · Portfolio</div>
-        <h2 class="section-h">연도별 주요사업과 전체 시계열</h2>
-        <p class="lead">2019년부터 오늘까지, 연구소가 수행해 온 <strong style="color:var(--ink)">32건의 수탁 연구과제</strong>를 시간의 흐름으로 정리했습니다. 아래 연도 칩으로 특정 해의 사업만 추려 볼 수 있으며, 각 과제는 다섯 개의 연구 영역으로 분류되어 있습니다.</p>
+        <div data-i18n="work-1" class="eyebrow">사업실적 · Portfolio</div>
+        <h2 data-i18n="work-2" class="section-h">연도별 주요사업과 전체 시계열</h2>
+        <p data-i18n="work-3" class="lead">2019년부터 오늘까지, 연구소가 수행해 온 <strong style="color:var(--ink)">32건의 수탁 연구과제</strong>를 시간의 흐름으로 정리했습니다. 아래 연도 칩으로 특정 해의 사업만 추려 볼 수 있으며, 각 과제는 다섯 개의 연구 영역으로 분류되어 있습니다.</p>
         <div class="filters" id="chips"></div>
         <div class="legend" id="legend"></div>
       </div>
@@ -459,14 +479,14 @@
   <section class="page" id="research">
     <div class="block" style="padding-bottom:40px">
       <div class="wrap">
-        <div class="eyebrow">주요연구분야 · Research</div>
-        <h2 class="section-h">데이터 인프라에서<br>메타사이언스까지</h2>
-        <p class="lead">연구소의 연구는 크게 다섯 갈래로 뻗어 있습니다. 아래 네 개의 데이터·표준 축이 연구의 토대를 이루고, 그 위에서 다섯 번째 축인 <strong style="color:var(--ink)">메타사이언스</strong>가 과학 그 자체를 탐구합니다.</p>
+        <div data-i18n="research-1" class="eyebrow">주요연구분야 · Research</div>
+        <h2 data-i18n="research-2" class="section-h">데이터 인프라에서<br>메타사이언스까지</h2>
+        <p data-i18n="research-3" class="lead">연구소의 연구는 크게 다섯 갈래로 뻗어 있습니다. 아래 네 개의 데이터·표준 축이 연구의 토대를 이루고, 그 위에서 다섯 번째 축인 <strong style="color:var(--ink)">메타사이언스</strong>가 과학 그 자체를 탐구합니다.</p>
         <div class="area">
-          <div class="acard"><div class="num">R1</div><h4>연구데이터 관리·큐레이션</h4><p>연구 전 주기에 걸친 데이터관리계획(DMP)과 관리체계를 설계하고, 소재·농업·지질 데이터의 품질관리·평가체계를 구축합니다.</p></div>
-          <div class="acard"><div class="num">R2</div><h4>메타데이터·표준화</h4><p>도메인 메타데이터 스키마를 도출하고 maDMP를 제안하며, TTA·ISNI 등 국내외 표준으로 데이터의 상호운용성을 확보합니다.</p></div>
-          <div class="acard"><div class="num">R3</div><h4>리포지토리·국제인증</h4><p>CoreTrustSeal 인증 요건을 분석하고 저장소 구축·운영과 해외 인증 획득 전략을 수립하여 신뢰받는 데이터 저장소를 만듭니다.</p></div>
-          <div class="acard"><div class="num">R4</div><h4>과학계량·성과분석</h4><p>논문·인용·협력 네트워크를 정량 분석해 국가 R&amp;D의 성과 구조와 기술 트렌드를 읽고 과학정책의 근거를 제공합니다.</p></div>
+          <div class="acard"><div class="num">R1</div><h4 data-i18n="research-4">연구데이터 관리·큐레이션</h4><p data-i18n="research-5">연구 전 주기에 걸친 데이터관리계획(DMP)과 관리체계를 설계하고, 소재·농업·지질 데이터의 품질관리·평가체계를 구축합니다.</p></div>
+          <div class="acard"><div class="num">R2</div><h4 data-i18n="research-6">메타데이터·표준화</h4><p data-i18n="research-7">도메인 메타데이터 스키마를 도출하고 maDMP를 제안하며, TTA·ISNI 등 국내외 표준으로 데이터의 상호운용성을 확보합니다.</p></div>
+          <div class="acard"><div class="num">R3</div><h4 data-i18n="research-8">리포지토리·국제인증</h4><p data-i18n="research-9">CoreTrustSeal 인증 요건을 분석하고 저장소 구축·운영과 해외 인증 획득 전략을 수립하여 신뢰받는 데이터 저장소를 만듭니다.</p></div>
+          <div class="acard"><div class="num">R4</div><h4 data-i18n="research-10">과학계량·성과분석</h4><p data-i18n="research-11">논문·인용·협력 네트워크를 정량 분석해 국가 R&amp;D의 성과 구조와 기술 트렌드를 읽고 과학정책의 근거를 제공합니다.</p></div>
         </div>
       </div>
     </div>
@@ -475,9 +495,9 @@
     <div class="wrap">
       <div class="meta-hero">
         <div class="eyebrow">R5 · Meta Science</div>
-        <h3>과학을 연구하는 과학, 메타사이언스</h3>
-        <p><strong style="color:#fff">메타사이언스(Meta&nbsp;Science)</strong>는 개별 연구 결과가 아니라, 연구가 <strong style="color:#fff">어떻게 생산·검증·확산되는가</strong>를 분석 대상으로 삼는 학문입니다. 어떤 분야에 자원이 몰리는지, 어느 나라·기관이 서로 협력하는지, 새로운 기술이 어떤 속도로 논문과 특허로 번져 가는지를 데이터로 추적합니다.</p>
-        <p>연구소는 축적된 과학계량 역량과 데이터 인프라 위에서, 논문·인용·연구비·협력 관계를 결합해 <strong style="color:#fff">연구 생태계의 지형도</strong>를 그립니다. 아래 세 개의 대표 연구—KISTEP 과학기술 논문성과 분석, 한·일 공동연구 분석, 중국 휴머노이드 로봇 R&amp;D 동향 분석—은 이러한 메타사이언스적 접근이 실제 정책과 산업 현장에서 어떻게 쓰이는지를 보여 줍니다.</p>
+        <h3 data-i18n="research-12">과학을 연구하는 과학, 메타사이언스</h3>
+        <p data-i18n="research-13"><strong style="color:#fff">메타사이언스(Meta&nbsp;Science)</strong>는 개별 연구 결과가 아니라, 연구가 <strong style="color:#fff">어떻게 생산·검증·확산되는가</strong>를 분석 대상으로 삼는 학문입니다. 어떤 분야에 자원이 몰리는지, 어느 나라·기관이 서로 협력하는지, 새로운 기술이 어떤 속도로 논문과 특허로 번져 가는지를 데이터로 추적합니다.</p>
+        <p data-i18n="research-14">연구소는 축적된 과학계량 역량과 데이터 인프라 위에서, 논문·인용·연구비·협력 관계를 결합해 <strong style="color:#fff">연구 생태계의 지형도</strong>를 그립니다. 아래 세 개의 대표 연구—KISTEP 과학기술 논문성과 분석, 한·일 공동연구 분석, 중국 휴머노이드 로봇 R&amp;D 동향 분석—은 이러한 메타사이언스적 접근이 실제 정책과 산업 현장에서 어떻게 쓰이는지를 보여 줍니다.</p>
       </div>
     </div>
 
@@ -485,22 +505,22 @@
     <div class="wrap">
       <div class="feature">
         <div class="feature-head">
-          <span class="tagpill">KISTEP 수탁과제</span>
+          <span data-i18n="research-15" class="tagpill">KISTEP 수탁과제</span>
         </div>
-        <h3>과학기술 논문성과 분석 연구</h3>
+        <h3 data-i18n="research-16">과학기술 논문성과 분석 연구</h3>
         <div class="cols">
           <div>
-            <p>한국과학기술기획평가원(KISTEP)과 함께 수행하는 <strong>과학기술 논문성과 분석 연구</strong>는 연구소의 대표 정기 과제입니다. 2022년 이후 매년 이어지며, 국가 연구개발 투자가 실제 학술 성과로 얼마나, 그리고 어떤 구조로 이어지는지를 정량적으로 규명합니다.</p>
-            <p>분석은 단순한 편수 집계에 그치지 않습니다. 분야별 <strong>논문 산출과 피인용 영향력</strong>, 국제·국내 <strong>공동연구 네트워크</strong>, 상위 인용 논문의 주제 지형, 그리고 주요 경쟁국과의 상대적 위치를 다층적으로 진단합니다. 매년 분석 대상 기간을 갱신(예: 2008–2022 → 2011–2025)하며 시계열적 흐름을 축적해 왔습니다.</p>
-            <p>그 결과는 국가 R&amp;D 정책 방향을 설정하고 투자 포트폴리오를 조정하는 데 근거 자료로 활용됩니다. 데이터로 과학의 성과를 읽어 정책의 언어로 옮기는 일—메타사이언스의 가장 실천적인 형태입니다.</p>
+            <p data-i18n="research-17">한국과학기술기획평가원(KISTEP)과 함께 수행하는 <strong>과학기술 논문성과 분석 연구</strong>는 연구소의 대표 정기 과제입니다. 2022년 이후 매년 이어지며, 국가 연구개발 투자가 실제 학술 성과로 얼마나, 그리고 어떤 구조로 이어지는지를 정량적으로 규명합니다.</p>
+            <p data-i18n="research-18">분석은 단순한 편수 집계에 그치지 않습니다. 분야별 <strong>논문 산출과 피인용 영향력</strong>, 국제·국내 <strong>공동연구 네트워크</strong>, 상위 인용 논문의 주제 지형, 그리고 주요 경쟁국과의 상대적 위치를 다층적으로 진단합니다. 매년 분석 대상 기간을 갱신(예: 2008–2022 → 2011–2025)하며 시계열적 흐름을 축적해 왔습니다.</p>
+            <p data-i18n="research-19">그 결과는 국가 R&amp;D 정책 방향을 설정하고 투자 포트폴리오를 조정하는 데 근거 자료로 활용됩니다. 데이터로 과학의 성과를 읽어 정책의 언어로 옮기는 일—메타사이언스의 가장 실천적인 형태입니다.</p>
           </div>
           <div>
             <ul class="keyfacts">
-              <li><b>발주기관</b><span>한국과학기술기획평가원(KISTEP)</span></li>
-              <li><b>수행연차</b><span>2022 · 2023 · 2024 · 2025 · 2026 (5년 연속)</span></li>
-              <li><b>분석대상</b><span>국가 R&amp;D 과학기술 논문 성과, 최근 갱신본 2011–2025</span></li>
-              <li><b>핵심지표</b><span>논문 산출·피인용 영향력·공동연구·분야 구조</span></li>
-              <li><b>활용처</b><span>국가 과학기술 정책·투자전략 근거자료</span></li>
+              <li><b data-i18n="research-20">발주기관</b><span data-i18n="research-21">한국과학기술기획평가원(KISTEP)</span></li>
+              <li><b data-i18n="research-22">수행연차</b><span data-i18n="research-23">2022 · 2023 · 2024 · 2025 · 2026 (5년 연속)</span></li>
+              <li><b data-i18n="research-24">분석대상</b><span data-i18n="research-25">국가 R&amp;D 과학기술 논문 성과, 최근 갱신본 2011–2025</span></li>
+              <li><b data-i18n="research-26">핵심지표</b><span data-i18n="research-27">논문 산출·피인용 영향력·공동연구·분야 구조</span></li>
+              <li><b data-i18n="research-28">활용처</b><span data-i18n="research-29">국가 과학기술 정책·투자전략 근거자료</span></li>
             </ul>
           </div>
         </div>
@@ -511,21 +531,21 @@
     <div class="wrap">
       <div class="feature">
         <div class="feature-head">
-          <span class="tagpill">Meta Science · 국제협력</span>
+          <span data-i18n="research-30" class="tagpill">Meta Science · 국제협력</span>
         </div>
-        <h3>한·일 공동연구 분석</h3>
+        <h3 data-i18n="research-31">한·일 공동연구 분석</h3>
         <div class="cols">
           <div>
-            <p>한국과 일본은 지리적으로 가깝고 연구 역량이 성숙한 이웃이지만, 양국 연구자의 <strong>공동연구가 실제로 어느 분야에서, 얼마나 긴밀하게 이루어지는가</strong>는 그동안 충분히 규명되지 못했습니다. 연구소는 서지·인용 데이터를 기반으로 한·일 협력의 실체를 계량적으로 분석합니다.</p>
-            <p>공저 논문의 <strong>추이와 분야별 분포</strong>, 협력을 매개하는 핵심 기관과 연구자, 공동연구가 만들어 내는 <strong>인용 영향력의 프리미엄</strong>, 그리고 제3국을 포함한 다자 협력 구조까지—양국 관계를 하나의 협력 네트워크로 조망합니다.</p>
-            <p>이 분석은 향후 한·일 과학기술 협력의 유망 분야를 식별하고, 정부·대학 차원의 <strong>국제 공동연구 전략</strong>을 설계하는 데 실증적 토대를 제공합니다.</p>
+            <p data-i18n="research-32">한국과 일본은 지리적으로 가깝고 연구 역량이 성숙한 이웃이지만, 양국 연구자의 <strong>공동연구가 실제로 어느 분야에서, 얼마나 긴밀하게 이루어지는가</strong>는 그동안 충분히 규명되지 못했습니다. 연구소는 서지·인용 데이터를 기반으로 한·일 협력의 실체를 계량적으로 분석합니다.</p>
+            <p data-i18n="research-33">공저 논문의 <strong>추이와 분야별 분포</strong>, 협력을 매개하는 핵심 기관과 연구자, 공동연구가 만들어 내는 <strong>인용 영향력의 프리미엄</strong>, 그리고 제3국을 포함한 다자 협력 구조까지—양국 관계를 하나의 협력 네트워크로 조망합니다.</p>
+            <p data-i18n="research-34">이 분석은 향후 한·일 과학기술 협력의 유망 분야를 식별하고, 정부·대학 차원의 <strong>국제 공동연구 전략</strong>을 설계하는 데 실증적 토대를 제공합니다.</p>
           </div>
           <div>
             <ul class="keyfacts">
-              <li><b>연구영역</b><span>과학계량 기반 국제협력 분석 (Bibliometrics)</span></li>
-              <li><b>분석단위</b><span>한·일 공저 논문·인용·공동연구 네트워크</span></li>
-              <li><b>핵심질문</b><span>어느 분야에서, 누구를 통해, 얼마나 협력하는가</span></li>
-              <li><b>시사점</b><span>유망 협력 분야 식별·국제공동연구 전략 수립</span></li>
+              <li><b data-i18n="research-35">연구영역</b><span data-i18n="research-36">과학계량 기반 국제협력 분석 (Bibliometrics)</span></li>
+              <li><b data-i18n="research-37">분석단위</b><span data-i18n="research-38">한·일 공저 논문·인용·공동연구 네트워크</span></li>
+              <li><b data-i18n="research-39">핵심질문</b><span data-i18n="research-40">어느 분야에서, 누구를 통해, 얼마나 협력하는가</span></li>
+              <li><b data-i18n="research-41">시사점</b><span data-i18n="research-42">유망 협력 분야 식별·국제공동연구 전략 수립</span></li>
             </ul>
           </div>
         </div>
@@ -536,22 +556,22 @@
     <div class="wrap">
       <div class="feature">
         <div class="feature-head">
-          <span class="tagpill">Meta Science · 기술동향</span>
+          <span data-i18n="research-43" class="tagpill">Meta Science · 기술동향</span>
         </div>
-        <h3>중국 휴머노이드 로봇 R&amp;D 동향 분석</h3>
+        <h3 data-i18n="research-44">중국 휴머노이드 로봇 R&amp;D 동향 분석</h3>
         <div class="cols">
           <div>
-            <p>휴머노이드 로봇은 인공지능·구동·소재·제어 기술이 집약된 차세대 산업의 각축장이며, 그 흐름을 가장 공격적으로 밀어붙이는 국가 중 하나가 중국입니다. 연구소는 <strong>중국의 휴머노이드 로봇 연구개발 동향</strong>을 논문·특허·정책 데이터로 추적합니다.</p>
-            <p>중국의 <strong>연구 논문과 특허 출원의 급증세</strong>, 이를 이끄는 대학·기업·국가연구기관의 지형, 정부 육성 정책과 자금 흐름, 그리고 핵심 부품·기술의 성숙도를 다각도로 분석합니다. 나아가 한국을 비롯한 주요국과의 <strong>기술 격차와 협력·경쟁 구도</strong>를 함께 조망합니다.</p>
-            <p>이는 급변하는 첨단 로봇 산업에서 우리 R&amp;D가 어디에 집중해야 하는지, 어떤 파트너십과 대응 전략이 필요한지를 판단하는 <strong>선제적 기술 인텔리전스</strong>로 기능합니다.</p>
+            <p data-i18n="research-45">휴머노이드 로봇은 인공지능·구동·소재·제어 기술이 집약된 차세대 산업의 각축장이며, 그 흐름을 가장 공격적으로 밀어붙이는 국가 중 하나가 중국입니다. 연구소는 <strong>중국의 휴머노이드 로봇 연구개발 동향</strong>을 논문·특허·정책 데이터로 추적합니다.</p>
+            <p data-i18n="research-46">중국의 <strong>연구 논문과 특허 출원의 급증세</strong>, 이를 이끄는 대학·기업·국가연구기관의 지형, 정부 육성 정책과 자금 흐름, 그리고 핵심 부품·기술의 성숙도를 다각도로 분석합니다. 나아가 한국을 비롯한 주요국과의 <strong>기술 격차와 협력·경쟁 구도</strong>를 함께 조망합니다.</p>
+            <p data-i18n="research-47">이는 급변하는 첨단 로봇 산업에서 우리 R&amp;D가 어디에 집중해야 하는지, 어떤 파트너십과 대응 전략이 필요한지를 판단하는 <strong>선제적 기술 인텔리전스</strong>로 기능합니다.</p>
           </div>
           <div>
             <ul class="keyfacts">
-              <li><b>연구영역</b><span>첨단기술 R&amp;D 동향 분석 (Tech Intelligence)</span></li>
-              <li><b>대상기술</b><span>휴머노이드 로봇 · AI · 구동/제어/소재</span></li>
-              <li><b>데이터</b><span>논문·특허·정책·투자 동향</span></li>
-              <li><b>초점</b><span>중국의 성장세와 한·중 기술격차·경쟁구도</span></li>
-              <li><b>활용처</b><span>선제적 기술전략·R&amp;D 투자 방향 설정</span></li>
+              <li><b data-i18n="research-48">연구영역</b><span data-i18n="research-49">첨단기술 R&amp;D 동향 분석 (Tech Intelligence)</span></li>
+              <li><b data-i18n="research-50">대상기술</b><span data-i18n="research-51">휴머노이드 로봇 · AI · 구동/제어/소재</span></li>
+              <li><b data-i18n="research-52">데이터</b><span data-i18n="research-53">논문·특허·정책·투자 동향</span></li>
+              <li><b data-i18n="research-54">초점</b><span data-i18n="research-55">중국의 성장세와 한·중 기술격차·경쟁구도</span></li>
+              <li><b data-i18n="research-56">활용처</b><span data-i18n="research-57">선제적 기술전략·R&amp;D 투자 방향 설정</span></li>
             </ul>
           </div>
         </div>
@@ -564,39 +584,39 @@
   <section class="page" id="visit">
     <div class="block">
       <div class="wrap">
-        <div class="eyebrow">오시는 길 · Directions</div>
-        <h2 class="section-h">전북대학교 인문대학 2호관</h2>
-        <p class="lead">연구소는 전북대학교 인문대학 2호관에 자리하고 있습니다. 연구실과 회의실이 같은 층에 있어, 방문·회의 모두 편리하게 이용하실 수 있습니다.</p>
+        <div data-i18n="visit-1" class="eyebrow">오시는 길 · Directions</div>
+        <h2 data-i18n="visit-2" class="section-h">전북대학교 인문대학 2호관</h2>
+        <p data-i18n="visit-3" class="lead">연구소는 전북대학교 인문대학 2호관에 자리하고 있습니다. 연구실과 회의실이 같은 층에 있어, 방문·회의 모두 편리하게 이용하실 수 있습니다.</p>
         <div class="visit-grid">
           <div class="addr-card">
-            <h3>연구소 위치</h3>
+            <h3 data-i18n="visit-4">연구소 위치</h3>
             <div class="rooms">
               <div class="roomline">
                 <div class="rn">218</div>
-                <div class="rd"><b>연구데이터융복합연구소</b><span>인문대학 2호관 218호 · 연구실</span></div>
+                <div class="rd"><b data-i18n="visit-5">연구데이터융복합연구소</b><span data-i18n="visit-6">인문대학 2호관 218호 · 연구실</span></div>
               </div>
               <div class="roomline">
                 <div class="rn">202</div>
-                <div class="rd"><b>회의실</b><span>인문대학 2호관 202호 · 세미나 · 회의</span></div>
+                <div class="rd"><b data-i18n="visit-7">회의실</b><span data-i18n="visit-8">인문대학 2호관 202호 · 세미나 · 회의</span></div>
               </div>
             </div>
             <ul class="infolist">
-              <li><b>주소</b><span>전북특별자치도 전주시 덕진구 백제대로 567<br>전북대학교 인문대학 2호관 218호 · 202호</span></li>
-              <li><b>캠퍼스</b><span>전북대학교 덕진(본교) 캠퍼스</span></li>
-              <li><b>대중교통</b><span>전북대학교 정문 하차 후 인문대학 방면 도보 이동</span></li>
-              <li><b>주차</b><span>교내 지정 주차구역 이용</span></li>
+              <li><b data-i18n="visit-9">주소</b><span data-i18n="visit-10">전북특별자치도 전주시 덕진구 백제대로 567<br>전북대학교 인문대학 2호관 218호 · 202호</span></li>
+              <li><b data-i18n="visit-11">캠퍼스</b><span data-i18n="visit-12">전북대학교 덕진(본교) 캠퍼스</span></li>
+              <li><b data-i18n="visit-13">대중교통</b><span data-i18n="visit-14">전북대학교 정문 하차 후 인문대학 방면 도보 이동</span></li>
+              <li><b data-i18n="visit-15">주차</b><span data-i18n="visit-16">교내 지정 주차구역 이용</span></li>
             </ul>
           </div>
 
           <div class="addr-card">
-            <h3>찾아오시는 방법</h3>
+            <h3 data-i18n="visit-17">찾아오시는 방법</h3>
             <ol class="steps">
-              <li><b>1</b><div><strong>전북대학교 정문 도착</strong><span>버스 이용 시 '전북대학교' 정류장에서 하차한 뒤 정문으로 진입합니다.</span></div></li>
-              <li><b>2</b><div><strong>인문대학 방면으로 이동</strong><span>교내 안내표지를 따라 인문대학 건물군 방향으로 도보 이동합니다.</span></div></li>
-              <li><b>3</b><div><strong>인문대학 2호관 진입</strong><span>인문대학 2호관 건물로 들어섭니다.</span></div></li>
-              <li><b>4</b><div><strong>218호 · 202호 도착</strong><span>연구소는 <strong>218호(연구실)</strong>, 회의는 <strong>202호(회의실)</strong>를 이용하시면 됩니다.</span></div></li>
+              <li><b>1</b><div><strong data-i18n="visit-18">전북대학교 정문 도착</strong><span data-i18n="visit-19">버스 이용 시 '전북대학교' 정류장에서 하차한 뒤 정문으로 진입합니다.</span></div></li>
+              <li><b>2</b><div><strong data-i18n="visit-20">인문대학 방면으로 이동</strong><span data-i18n="visit-21">교내 안내표지를 따라 인문대학 건물군 방향으로 도보 이동합니다.</span></div></li>
+              <li><b>3</b><div><strong data-i18n="visit-22">인문대학 2호관 진입</strong><span data-i18n="visit-23">인문대학 2호관 건물로 들어섭니다.</span></div></li>
+              <li><b>4</b><div><strong data-i18n="visit-24">218호 · 202호 도착</strong><span data-i18n="visit-25">연구소는 <strong>218호(연구실)</strong>, 회의는 <strong>202호(회의실)</strong>를 이용하시면 됩니다.</span></div></li>
             </ol>
-            <p class="note">방문 전 사전 연락을 주시면 더욱 원활하게 안내해 드립니다.</p>
+            <p data-i18n="visit-26" class="note">방문 전 사전 연락을 주시면 더욱 원활하게 안내해 드립니다.</p>
           </div>
         </div>
       </div>
@@ -607,21 +627,25 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="fbrand">전북대학교 부설 연구데이터융복합연구소</div>
-      <div style="margin-top:8px">Institute of Research Data Convergence · Jeonbuk National University</div>
-      <div style="margin-top:4px">전북특별자치도 전주시 덕진구 백제대로 567 · 인문대학 2호관 218호</div>
+      <div data-i18n="footer-1" class="fbrand">전북대학교 부설 연구데이터융복합연구소</div>
+      <div style="margin-top:8px" data-i18n="footer-sub">Institute of Research Data Convergence · Jeonbuk National University</div>
+      <div data-i18n="footer-2" style="margin-top:4px">전북특별자치도 전주시 덕진구 백제대로 567 · 인문대학 2호관 218호</div>
     </div>
     <div style="text-align:right">
-      <div><a data-go="work">사업실적</a> · <a data-go="research">주요연구분야</a> · <a data-go="visit">오시는 길</a></div>
+      <div><a data-i18n="footer-3" data-go="work">사업실적</a> · <a data-i18n="footer-4" data-go="research">주요연구분야</a> · <a data-i18n="footer-5" data-go="visit">오시는 길</a></div>
       <div style="margin-top:8px">© 2026 Institute of Research Data Convergence, JBNU</div>
     </div>
   </div>
 </footer>
 
+<script src="lang-en.js"></script>
 <script>
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  var lang = "ko";                 // current language; set by setLang()
+  var EN = window.IRDC_EN || null; // lang-en.js
 
   /* ---------- theme ---------- */
   var root = document.documentElement;
@@ -693,13 +717,20 @@
   var YEARS = [];
   D.forEach(function(r){ if(YEARS.indexOf(r[0])<0) YEARS.push(r[0]); });
 
+  /* English lookups fall back to the Korean text when an entry is missing */
+  function tr(group,key){ return lang==="en" && EN[group][key] || key; }
+  function catLabel(k){ return lang==="en" && EN.cats[k] || CATS[k].label; }
+
   /* legend */
   var legend = document.getElementById("legend");
+  function buildLegend(){
+  legend.innerHTML="";
   Object.keys(CATS).forEach(function(k){
     var s=document.createElement("span");
-    s.innerHTML='<i class="dot" style="background:'+CATS[k].c+'"></i>'+CATS[k].label;
+    s.innerHTML='<i class="dot" style="background:'+CATS[k].c+'"></i>'+catLabel(k);
     legend.appendChild(s);
   });
+  }
 
   /* chips */
   var chips = document.getElementById("chips");
@@ -713,7 +744,7 @@
   }
   function buildChips(){
     chips.innerHTML="";
-    chips.appendChild(mkChip("all","전체 "+D.length+"건"));
+    chips.appendChild(mkChip("all",lang==="en" ? "All ("+D.length+")" : "전체 "+D.length+"건"));
     YEARS.forEach(function(y){
       var n=D.filter(function(r){return r[0]===y;}).length;
       chips.appendChild(mkChip(y,y+" ("+n+")"));
@@ -731,14 +762,14 @@
       var rows = D.filter(function(r){return r[0]===y;});
       var g=document.createElement("div"); g.className="yeargroup";
       var h=document.createElement("div"); h.className="yhead";
-      h.innerHTML='<span class="yy">'+y+'</span><span class="yc">'+rows.length+' PROJECTS</span>';
+      h.innerHTML='<span class="yy">'+y+'</span><span class="yc">'+rows.length+(lang==="en" && rows.length===1 ? ' PROJECT':' PROJECTS')+'</span>';
       g.appendChild(h);
       var box=document.createElement("div"); box.className="rows";
       rows.forEach(function(r){
         var cat=CATS[r[4]];
         var row=document.createElement("div"); row.className="row"; row.style.setProperty("--rc",cat.c);
-        row.innerHTML='<div class="org">'+r[1]+'</div>'+
-          '<div><div class="tt">'+r[2]+'</div><span class="cat">'+cat.label+'</span></div>'+
+        row.innerHTML='<div class="org">'+tr("orgs",r[1])+'</div>'+
+          '<div><div class="tt">'+tr("projects",r[2])+'</div><span class="cat">'+catLabel(r[4])+'</span></div>'+
           '<div class="per">'+r[3]+'</div>';
         box.appendChild(row);
       });
@@ -746,7 +777,78 @@
       tl.appendChild(g);
     });
   }
-  render();
+
+  /* ---------- language ----------
+     Priority: ?lang=ko|en  >  visitor's earlier choice  >  country of the IP address
+     (KR = Korean, anywhere else = English).  This is a static site, so the country comes from
+     a lookup service; until it answers, or if it fails, the browser time zone decides. */
+  var LANG_KEY="irdc-lang", COUNTRY_KEY="irdc-country";
+  var langBox=document.getElementById("lang");
+  var descEl=document.querySelector('meta[name="description"]');
+  var KO={title:document.title, description:descEl.content};
+  var texts=[].map.call(document.querySelectorAll("[data-i18n]"),function(el){
+    return {el:el, key:el.dataset.i18n, ko:el.innerHTML};
+  });
+  var attrs=[];
+  ["aria-label","title","alt"].forEach(function(a){
+    document.querySelectorAll("["+a+"]").forEach(function(el){
+      var v=el.getAttribute(a);
+      if(EN && EN.attrs[v]) attrs.push({el:el, name:a, ko:v});
+    });
+  });
+  function setLang(l){
+    lang = l==="en" && EN ? "en":"ko";
+    var en = lang==="en";
+    root.lang=lang;
+    document.title = en ? EN.title : KO.title;
+    descEl.content = en ? EN.description : KO.description;
+    texts.forEach(function(t){ t.el.innerHTML = en && t.key in EN.text ? EN.text[t.key] : t.ko; });
+    attrs.forEach(function(t){ t.el.setAttribute(t.name, en ? EN.attrs[t.ko] : t.ko); });
+    langBox.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang===lang)); });
+    buildLegend();
+    render();
+  }
+  function load(store,k){ try{ return store().getItem(k); }catch(e){ return null; } }
+  function save(store,k,v){ try{ store().setItem(k,v); }catch(e){} }
+  function local(){ return window.localStorage; }
+  function session(){ return window.sessionStorage; }
+  function valid(l){ return l==="ko"||l==="en" ? l : null; }
+
+  var chosen=false;               // once the visitor picks, a late IP answer must not override it
+  langBox.addEventListener("click",function(e){
+    var b=e.target.closest("[data-lang]");
+    if(!b) return;
+    chosen=true;
+    save(local,LANG_KEY,b.dataset.lang);
+    var u=new URL(location.href);
+    if(u.searchParams.has("lang")){ u.searchParams.set("lang",b.dataset.lang); history.replaceState(null,"",u); }
+    setLang(b.dataset.lang);
+  });
+
+  function lookup(url){
+    var ctl=new AbortController(), timer=setTimeout(function(){ ctl.abort(); },4000);
+    return fetch(url,{signal:ctl.signal, credentials:"omit", referrerPolicy:"no-referrer"})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ if(!/^[A-Z]{2}$/.test(j.country)) throw new Error("no country"); return j.country; })
+      .finally(function(){ clearTimeout(timer); });
+  }
+  function byCountry(c){ return c==="KR" ? "ko":"en"; }
+
+  var fixed = valid(new URLSearchParams(location.search).get("lang")) || valid(load(local,LANG_KEY));
+  var known = load(session,COUNTRY_KEY);
+  if(fixed){ setLang(fixed); }
+  else if(known){ setLang(byCountry(known)); }
+  else{
+    var zone=""; try{ zone=Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+    setLang(zone==="Asia/Seoul" ? "ko":"en");
+    lookup("https://api.country.is/")
+      .catch(function(){ return lookup("https://get.geojs.io/v1/ip/country.json"); })
+      .then(function(c){
+        save(session,COUNTRY_KEY,c);
+        if(!chosen && byCountry(c)!==lang) setLang(byCountry(c));
+      })
+      .catch(function(){});
+  }
 
   /* ---------- hero node network ---------- */
   var canvas = document.getElementById("net");

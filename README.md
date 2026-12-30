@@ -11,9 +11,15 @@ Institute of Research Data Convergence, Jeonbuk National University
 - **주요연구분야** — 데이터 인프라 4개 축과 메타사이언스(KISTEP 논문성과 분석, 한·일 공동연구 분석, 중국 휴머노이드 로봇 R&D 동향 분석)
 - **오시는 길** — 인문대학 2호관 218호(연구실)·202호(회의실) 안내
 
+## 언어 (한국어 / English)
+
+- 한국어 원문은 `index.html`, 영문 번역은 `lang-en.js`에 있습니다. `data-i18n` 키로 연결되므로 한국어 내용을 고치면 같은 키의 영문도 함께 수정합니다. 사업실적은 과제명·기관명(한국어)을 키로 사용합니다.
+- 언어 결정 순서: 주소의 `?lang=ko|en` → 방문자가 메뉴에서 선택한 언어 → 접속 IP의 국가(한국이면 한국어, 그 외 영어)
+- IP 국가는 외부 서비스(country.is, 실패 시 geojs.io)로 조회하며, 응답 전이나 조회 실패 시에는 브라우저 시간대로 판단합니다.
+
 ## 배포
 
-단일 파일 정적 페이지(`index.html`)로, GitHub Pages를 통해 서비스됩니다.
+정적 페이지(`index.html`, `lang-en.js`)로, GitHub Pages를 통해 서비스됩니다.
 
 ## 위치
 
