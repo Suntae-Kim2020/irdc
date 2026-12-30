@@ -67,7 +67,7 @@ window.IRDC_EN = {
     /* projects */
     "work-1": "Portfolio",
     "work-2": "Major projects by year and the full timeline",
-    "work-3": "A chronological record of the <strong style=\"color:var(--ink)\">32 commissioned research projects</strong> the institute has carried out from 2019 to today. Use the year chips below to view the projects of a particular year. Each project is classified into one of five research areas.",
+    "work-3": "A chronological record of the <strong style=\"color:var(--ink)\">34 commissioned research projects</strong> the institute has carried out from 2019 to today. Use the year chips below to view the projects of a particular year. Each project is classified into one of five research areas.",
 
     /* research */
     "research-1": "Research Areas",
